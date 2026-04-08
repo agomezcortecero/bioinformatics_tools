@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This program searches introproscan results tables and extyracts those genes with
@@ -337,4 +337,4 @@ for line in InterPro_lines:
                     outlines.append(outline)
 
 # outlines = sorted(set(outlines))
-print "\n".join(outlines)
+print("\n".join(outlines))

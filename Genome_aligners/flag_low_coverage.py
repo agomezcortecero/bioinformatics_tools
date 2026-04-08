@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This tool search a file output by bedtools genomecov for regions of the genome
@@ -118,8 +118,8 @@ for contig in contig_list:
         outrange.append(str(min_num) + "-" + str(prev_num))
 
         contig_len = contig_len_dict[contig]
-        print contig + "\t- length: " + str(contig_len) + "\t" + ", ".join(outrange)
-        print "\tindels\t" + ", ".join(outindels)
+        print(contig + "\t- length: " + str(contig_len) + "\t" + ", ".join(outrange))
+        print("\tindels\t" + ", ".join(outindels))
     else:
         contig_len = contig_len_dict[contig]
-        print contig + "\t- length: " + str(contig_len)
+        print(contig + "\t- length: " + str(contig_len))

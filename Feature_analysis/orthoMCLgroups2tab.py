@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 import sys
 
@@ -37,7 +37,7 @@ for ln in open(sys.argv[2]):
 
 # add the singletones
 i = 1
-for p, already_counted in all_proteins.iteritems():
+for p, already_counted in all_proteins.items():
     if already_counted == False:
         c = Cluster("single%d" % (i))
         strain, id = p.split("|")
@@ -47,18 +47,18 @@ for p, already_counted in all_proteins.iteritems():
 
 
 first_cluster = clusters[0]
-print " ".join(['"%s"' % (c.name) for c in clusters])
+print(" ".join(['"%s"' % (c.name) for c in clusters]))
 
 i = 0
 for b in sorted(strains):
-    print '"%s"' % (b),
+    print('"%s"' % (b), end=' ')
 
     for c in clusters:
-        print " ",
+        print(" ", end=' ')
         if b in c.members:
-            print "1",
+            print("1", end=' ')
         else:
-            print "0",
-    print
+            print("0", end=' ')
+    print()
 
     i += 1

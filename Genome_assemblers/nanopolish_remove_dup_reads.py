@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 import sys,argparse
 from os import path
 from collections import defaultdict
@@ -35,7 +35,7 @@ with open(conf.fastq) as f:
             header = line
             if header in header_set:
                exclude_line = 3
-               print(line + "\n")
+               print((line + "\n"))
                # next
                continue
             header_set.add(header)

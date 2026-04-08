@@ -1,4 +1,4 @@
-#!/mnt/shared/scratch/agomez/apps/conda/envs/annotation/bin/python
+#!/usr/bin/env python3
 
 '''
 This tool uses the output of signalP4.1 to extract SigP positive accessions from

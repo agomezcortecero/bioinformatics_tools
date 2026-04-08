@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This script will run parse the ouput file from Optimus into a csv file that can
@@ -29,7 +29,7 @@ conf = ap.parse_args() #sys.argv
 f = open(conf.inp)
 out_f = open(conf.out, 'w')
 
-print("In file is:\t" + conf.inp)
+print(("In file is:\t" + conf.inp))
 
 #######################################
 #           Open the input file.      #
@@ -97,9 +97,9 @@ for heading_and_lines in group_by_heading(f):
 
 
 
-all_genes = global_dict.keys()
+all_genes = list(global_dict.keys())
 sorted_all_genes = natural_sort(all_genes)
 
-print("Writing to:\t" + conf.out)
+print(("Writing to:\t" + conf.out))
 for gene in sorted_all_genes:
     out_f.write(gene + "\t" + "\t".join(global_dict[gene]) + "\n")

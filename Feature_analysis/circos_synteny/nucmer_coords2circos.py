@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 A tool to convert NUCmer output files into genome alignment features in Circos format.
@@ -51,4 +51,4 @@ for line in coords_lines:
         q_end = split_line[3]
         r_contig = "_".join([r_id, split_line[10]])
         q_contig = "_".join([q_id, split_line[11]])
-        print "\t".join([q_contig, q_start, q_end, r_contig, r_start, r_end])
+        print("\t".join([q_contig, q_start, q_end, r_contig, r_start, r_end]))

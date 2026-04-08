@@ -1,4 +1,4 @@
-#!/mnt/shared/scratch/agomez/apps/conda/envs/perly_env/bin/python
+#!/usr/bin/env python3
 
 '''
 '''
@@ -73,7 +73,7 @@ gene_set.add(key)
 
 # print "\n".join(gene_set)
 print ("Identifiied the following duplicated transcripts:")
-print ("\n".join(duplicated_set))
+print(("\n".join(duplicated_set)))
 print ("NOTE - if any of these represent the first transcript of a gene (.t1) then an entire gene may be duplicated")
 print ("if so the gene feature will need to be stripped out of the gff file seperately.")
 

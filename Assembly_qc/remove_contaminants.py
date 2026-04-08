@@ -1,4 +1,4 @@
-#!/mnt/shared/scratch/agomez/apps/conda/bin/python3
+#!/usr/bin/env python3
 
 '''
 This tools will split or remove contigs from an assembly based upon instructions
@@ -102,11 +102,11 @@ for line in f1:
 
 print("\nThe following instuctions have been logged:\n")
 
-print("exclude dictionary contains:\t") ,
-print(len(exclude_dic.keys()))
+print(("exclude dictionary contains:\t"), end=' ')
+print((len(list(exclude_dic.keys()))))
 print("\n")
-print("split dictionary contatins:\t") ,
-print(len(split_dic.keys()))
+print(("split dictionary contatins:\t"), end=' ')
+print((len(list(split_dic.keys()))))
 print("\n")
 
 #######################################
@@ -119,7 +119,7 @@ print("\n")
 with open(conf.inp) as f2:
     for rec in SeqIO.parse(f2, "fasta"):
         if rec.id in exclude_dic:
-                print("Excluding record:\t" + rec.id)
+                print(("Excluding record:\t" + rec.id))
                 # Do nothing
         elif rec.id in split_dic:
             split_list = split_dic[rec.id][2].split(",")
@@ -131,10 +131,10 @@ with open(conf.inp) as f2:
                 goodseq_boundary_start.append(trim_coordinates[1])
             goodseq_boundary_start.insert(0,int(0))
             goodseq_boundary_end.append(len(rec.seq))
-            print ("Split this accession:\t") ,
-            print (rec.id)
-            print (split_dic[rec.id])
-            for i in xrange(0,len(goodseq_boundary_start)):
+            print(("Split this accession:\t"), end=' ')
+            print((rec.id))
+            print((split_dic[rec.id]))
+            for i in range(0,len(goodseq_boundary_start)):
                 start = int(goodseq_boundary_start[i])
                 end = int(goodseq_boundary_end[i]) -1 # NCBI boundaries are inclusive of the bases that they want trimmed
                 seq = str(rec.seq)[start : end]
@@ -166,5 +166,5 @@ for length in sorted_len:
             i += 1
             out_f.write(">contig_" + str(i) + "\n" + seq + "\n")
 
-print ("number of contigs written:\t" + str(i))
+print(("number of contigs written:\t" + str(i)))
 quit()

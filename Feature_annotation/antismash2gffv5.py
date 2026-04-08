@@ -1,4 +1,4 @@
-#!/home/gomeza/miniconda3/envs/antismash_py27/bin/python2.7
+#!/usr/bin/env python3
 
 '''
 This tool extracts and parses regions predicted to contain secondary metabolite

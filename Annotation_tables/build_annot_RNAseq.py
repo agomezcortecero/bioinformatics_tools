@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This script parses information from fasta files and gff files for the location,
@@ -359,7 +359,7 @@ header_line.append('interproscan')
 header_line.append('TFs')
 header_line.append('Antismash_type')
 header_line.append('Antismash_cluster')
-print ("\t".join(header_line))
+print(("\t".join(header_line)))
 
 transcript_lines = []
 
@@ -530,5 +530,5 @@ for line in transcript_lines:
     outline.append(interpro_col)
     outline.extend(TFs_cols)
     outline.extend(antismash_cols)
-    print ("\t".join(outline))
+    print(("\t".join(outline)))
     # print DEG_out

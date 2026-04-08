@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This tool will open a gffutils database and identify gene features that overlap
@@ -56,7 +56,7 @@ def merge_func(func_db):
     for gene in genes:
         ID = "".join(gene.attributes['ID'])
         # See if that gene has been previously merged
-        if not ID in d.keys():
+        if not ID in list(d.keys()):
             # Otherwise, look for overlapping features on the same strand
             strand = gene.strand
             overlaps = func_db.region(region = gene, strand=strand, featuretype = 'transcript')
@@ -135,4 +135,4 @@ merged_db = gffutils.create_db(
 if s == True:
     print("##gff-version 3")
     for line in out_lines:
-        print(str(line))
+        print((str(line)))

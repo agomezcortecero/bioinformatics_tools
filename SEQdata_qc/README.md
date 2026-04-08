@@ -80,7 +80,7 @@ done
     # Count reads in fastq files
     echo $(zcat file.fq.gz|wc -l)/4|bc
     # Length per read
-    python fastq_lenght.py file.fastq 
+    python fastq_length.py file.fastq
     # Read length occurrence
     awk '{if(NR%4==2) print length($1)}' file.fastq | sort -n | uniq -c > read_length.txt
     # or 

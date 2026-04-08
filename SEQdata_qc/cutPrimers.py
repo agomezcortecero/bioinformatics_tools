@@ -82,7 +82,7 @@ def ambToRegList(seq):
                'N':'[ATGC]'}
     newSeq=[]
     for nuc in seq:
-        if nuc in ambToNucs.keys():
+        if nuc in list(ambToNucs.keys()):
             newSeq.append(ambToNucs[nuc])
         else:
             newSeq.append(nuc)
@@ -154,9 +154,9 @@ def trimPrimers(data):
         readHashes.update(hashes)
     matchedPrimers={}
     for rh in readHashes:
-        if rh in primerR1_5_hashes.keys():
+        if rh in list(primerR1_5_hashes.keys()):
             for a in primerR1_5_hashes[rh]:
-                if a not in matchedPrimers.keys():
+                if a not in list(matchedPrimers.keys()):
                     matchedPrimers[a]=1
                 else:
                     matchedPrimers[a]+=1
@@ -164,7 +164,7 @@ def trimPrimers(data):
     bestPrimerValue=None
     goodPrimers=[]
     goodPrimerNums=[]
-    for key,item in sorted(matchedPrimers.items(),key=itemgetter(1),reverse=True):
+    for key,item in sorted(list(matchedPrimers.items()),key=itemgetter(1),reverse=True):
         if bestPrimer==None:
             bestPrimer=key
             bestPrimerValue=item
@@ -203,9 +203,9 @@ def trimPrimers(data):
                     readHashes.update(hashes)
                 matchedPrimers={}
                 for rh in readHashes:
-                    if rh in primerR2_5_hashes.keys():
+                    if rh in list(primerR2_5_hashes.keys()):
                         for a in primerR2_5_hashes[rh]:
-                            if a not in matchedPrimers.keys():
+                            if a not in list(matchedPrimers.keys()):
                                 matchedPrimers[a]=1
                             else:
                                 matchedPrimers[a]+=1
@@ -213,7 +213,7 @@ def trimPrimers(data):
                 bestPrimerValue=None
                 goodPrimers=[]
                 goodPrimerNums=[]
-                for key,item in sorted(matchedPrimers.items(),key=itemgetter(1),reverse=True):
+                for key,item in sorted(list(matchedPrimers.items()),key=itemgetter(1),reverse=True):
                     if bestPrimer==None:
                         bestPrimer=key
                         bestPrimerValue=item
@@ -312,9 +312,9 @@ def getPrimerNumFromRead(r,primersR1_5,primerR1_5_hashes,primerR1_5_hashLens,max
             readHashes.update(hashes)
     matchedPrimers={}
     for rh in readHashes:
-        if rh in primerR1_5_hashes.keys():
+        if rh in list(primerR1_5_hashes.keys()):
             for a in primerR1_5_hashes[rh]:
-                if a not in matchedPrimers.keys():
+                if a not in list(matchedPrimers.keys()):
                     matchedPrimers[a]=1
                 else:
                     matchedPrimers[a]+=1
@@ -322,7 +322,7 @@ def getPrimerNumFromRead(r,primersR1_5,primerR1_5_hashes,primerR1_5_hashLens,max
     bestPrimerValue=None
     goodPrimers=[]
     goodPrimerNums=[]
-    for key,item in sorted(matchedPrimers.items(),key=itemgetter(1),reverse=True):
+    for key,item in sorted(list(matchedPrimers.items()),key=itemgetter(1),reverse=True):
         if bestPrimer==None:
             bestPrimer=key
             bestPrimerValue=item
@@ -365,7 +365,7 @@ def trimPrimersInBam(r,coordToPrimerNum,amplCoords,maxPrimerLen,primerLocBuf,err
     if len(r.cigar)==0 or r.alen<minReadLen or 'H' in r.cigarstring:
         return(None,r)
     chrom=r.reference_name
-    if chrom in coordToPrimerNum.keys():
+    if chrom in list(coordToPrimerNum.keys()):
         primerNumsCovered=getTheMostFitPrimerNumByPos(r.pos,r.alen,maxPrimerLen,coordToPrimerNum[chrom])
     amplBlockChrom=None
     amplBlockStart=None
@@ -380,12 +380,12 @@ def trimPrimersInBam(r,coordToPrimerNum,amplCoords,maxPrimerLen,primerLocBuf,err
 ##         str(bin(r.flag))[-8]=='1' and
 ##         str(bin(r.flag))[-6]=='0')):
     if str(bin(r.flag))[-7]=='1':
-        if chrom not in coordToPrimerNum.keys() or len(primerNumsCovered)==0:
+        if chrom not in list(coordToPrimerNum.keys()) or len(primerNumsCovered)==0:
             primerNum,m1=getPrimerNumFromRead(r,primersR1_5,primerR1_5_hashes,primerR1_5_hashLens,maxPrimerLen,primerLocBuf,readNum=1)
             if primerNum is None:
                 return(None,r)
         else:
-            for primerNum,val in sorted(primerNumsCovered.items(),key=itemgetter(1),reverse=True):
+            for primerNum,val in sorted(list(primerNumsCovered.items()),key=itemgetter(1),reverse=True):
                 if str(bin(r.flag))[-5]=='1':
                     m1=regex.search(r''+primersR1_5[primerNum]+'{e<='+errNumber+'}',
                                     str(r.seq[-maxPrimerLen-primerLocBuf:]),flags=regex.BESTMATCH)
@@ -443,12 +443,12 @@ def trimPrimersInBam(r,coordToPrimerNum,amplCoords,maxPrimerLen,primerLocBuf,err
 ##           str(bin(r.flag))[-5]=='0')):
     elif (len(str(bin(r.flag)))>=10 and
            str(bin(r.flag))[-8]=='1'):
-        if chrom not in coordToPrimerNum.keys() or len(primerNumsCovered)==0:
+        if chrom not in list(coordToPrimerNum.keys()) or len(primerNumsCovered)==0:
             primerNum,m3=getPrimerNumFromRead(r,primersR2_5,primerR2_5_hashes,primerR2_5_hashLens,maxPrimerLen,primerLocBuf,readNum=2)
             if primerNum is None:
                 return(None,r)
         else:
-            for primerNum,val in sorted(primerNumsCovered.items(),key=itemgetter(1),reverse=True):
+            for primerNum,val in sorted(list(primerNumsCovered.items()),key=itemgetter(1),reverse=True):
                 if str(bin(r.flag))[-5]=='1':
                     m3=regex.search(r''+primersR2_5[primerNum]+'{e<='+errNumber+'}',
                                     str(r.seq[-maxPrimerLen-primerLocBuf:]),
@@ -520,10 +520,10 @@ def getTheMostFitPrimerNumByPos(readStart,readLen,maxPrimerLen,coordToPrimerNumC
 ##    # Check the middle base between two added positions
 ##    poses.append(int(round((poses[0]+poses[1])/2,0)))    
 ##    for pos in poses:
-        if pos not in coordToPrimerNumChrom.keys():
+        if pos not in list(coordToPrimerNumChrom.keys()):
             continue
         for primerNum in coordToPrimerNumChrom[pos]:
-            if primerNum not in primerNumsCovered.keys():
+            if primerNum not in list(primerNumsCovered.keys()):
                 primerNumsCovered[primerNum]=1
             else:
                 primerNumsCovered[primerNum]+=1
@@ -603,7 +603,7 @@ def trimCigar(r,start=None,end=None,
 ##                print('cigarStr:',cigarStr,'start:',start,'r.pos:',r.pos,'amplBlockStart:',amplBlockStart)
 ##                print('startSoftClipped:',startSoftClipped,'newPos:',newPos,'amplLen:',amplLen)
     except IndexError:
-        print('ERROR:',oldCigar)
+        print(('ERROR:',oldCigar))
         print(r)
         exit(0)
     # Shift newPos onto number of S in cigar
@@ -624,7 +624,7 @@ def trimCigar(r,start=None,end=None,
 ##                print('For this read after shifting, cigarStr[-1]==4 and (end or r.pos+r.alen>amplBlockEnd)')
 ##                print('cigarStr:',cigarStr,'endSoftClipped',endSoftClipped)
     except IndexError:
-        print('ERROR:',oldCigar)
+        print(('ERROR:',oldCigar))
         print(r)
         exit(0)
     # Check if soft-clipped sequence is alredy trimmed more than primer sequence
@@ -741,7 +741,7 @@ def trimCigar(r,start=None,end=None,
                 r.seq=r.seq[newStart:-(len(cigarStr)-newEnd)]
                 r.qual=quals[newStart:-(len(cigarStr)-newEnd)]
             if startReady or endReady:
-                print(startSoftClippedNum,endSoftClippedNum)
+                print((startSoftClippedNum,endSoftClippedNum))
     elif (start or newPos<amplBlockStart-1):
 ##        if debug!=None and r.qname==debug:
 ##            print('DEBUG INFO:')
@@ -868,7 +868,7 @@ def trimCigar(r,start=None,end=None,
 
 def changeMateCoordinates(r,matePositions):
     if r.is_read1:
-        if (r.query_name+'_2' in matePositions.keys() and
+        if (r.query_name+'_2' in list(matePositions.keys()) and
             matePositions[r.query_name+'_2'][0]!=None):
             r.mrnm=matePositions[r.query_name+'_2'][0]
             r.mpos=matePositions[r.query_name+'_2'][1]+1
@@ -877,7 +877,7 @@ def changeMateCoordinates(r,matePositions):
             r.mrnm=r.reference_id
             r.mpos=r.pos+1
     elif r.is_read2:
-        if (r.query_name+'_1' in matePositions.keys() and
+        if (r.query_name+'_1' in list(matePositions.keys()) and
             matePositions[r.query_name+'_1'][0]!=None):
             r.mrnm=matePositions[r.query_name+'_1'][0]
             r.mpos=matePositions[r.query_name+'_1'][1]+1
@@ -924,7 +924,7 @@ if __name__ == "__main__":
     par.add_argument('--identify-dimers','-idimer',dest='idimer',type=str,help='use this parameter if you want to get statistics of homo- and heterodimer formation. Choose file to which statistics of primer-dimers will be written. This parameter may slightly decrease the speed of analysis')
     par.add_argument('--threads','-t',dest='threads',type=int,help='number of threads',default=2)
     args=par.parse_args()
-    print('The command was:\n',' '.join(sys.argv))
+    print(('The command was:\n',' '.join(sys.argv)))
     readsFileR1=args.readsFile1
     readsFileR2=args.readsFile2
     if not bamNotAvailable:
@@ -972,7 +972,7 @@ if __name__ == "__main__":
                 trimmedReadsR1=gzip.open(args.trimmedReadsR1,'wt')
     except FileNotFoundError:
         print('########')
-        print('ERROR! Could not create file:',args.trimmedReadsR1)
+        print(('ERROR! Could not create file:',args.trimmedReadsR1))
         print('########')
         exit(0)
     if args.untrimmedReadsR1 and args.trimmedReadsR1:
@@ -986,7 +986,7 @@ if __name__ == "__main__":
                     untrimmedReadsR1=gzip.open(args.untrimmedReadsR1,'wt')
             except FileNotFoundError:
                 print('########')
-                print('ERROR! Could not create file:',args.untrimmedReadsR1)
+                print(('ERROR! Could not create file:',args.untrimmedReadsR1))
                 print('########')
                 exit(0)
     if args.trimmedReadsR2:
@@ -997,7 +997,7 @@ if __name__ == "__main__":
                 trimmedReadsR2=gzip.open(args.trimmedReadsR2,'wt')
         except FileNotFoundError:
             print('########')
-            print('ERROR! Could not create file:',args.trimmedReadsR2)
+            print(('ERROR! Could not create file:',args.trimmedReadsR2))
             print('########')
             exit(0)
     if args.untrimmedReadsR2:
@@ -1011,7 +1011,7 @@ if __name__ == "__main__":
                     untrimmedReadsR2=gzip.open(args.untrimmedReadsR2,'wt')
             except FileNotFoundError:
                 print('########')
-                print('ERROR! Could not create file:',args.untrimmedReadsR2)
+                print(('ERROR! Could not create file:',args.untrimmedReadsR2))
                 print('########')
                 exit(0)
     if idimer and not readsFileR2:
@@ -1022,7 +1022,7 @@ if __name__ == "__main__":
             idimerFile=open(idimer,'w')
         except FileNotFoundError:
             print('########')
-            print('ERROR! Could not create file:',idimer)
+            print(('ERROR! Could not create file:',idimer))
             print('########')
             exit(0)
         primerDimers={}
@@ -1057,7 +1057,7 @@ if __name__ == "__main__":
             hashes,lens=makeHashes(primerSeq,partLens)
             primerR1_5_hashLens.update(lens)
             for h in hashes:
-                if h in primerR1_5_hashes.keys():
+                if h in list(primerR1_5_hashes.keys()):
                     primerR1_5_hashes[h].append(i)
                 else:
                     primerR1_5_hashes[h]=[i]
@@ -1066,7 +1066,7 @@ if __name__ == "__main__":
             i+=1
     except FileNotFoundError:
         print('########')
-        print('ERROR! File not found:',primersFileR1_5)
+        print(('ERROR! File not found:',primersFileR1_5))
         print('########')
         exit(0)
     # primers in R2 on the 5'-end
@@ -1086,7 +1086,7 @@ if __name__ == "__main__":
                 hashes,lens=makeHashes(primerSeq,partLens)
                 primerR2_5_hashLens.update(lens)
                 for h in hashes:
-                    if h in primerR2_5_hashes.keys():
+                    if h in list(primerR2_5_hashes.keys()):
                         primerR2_5_hashes[h].append(i)
                     else:
                         primerR2_5_hashes[h]=[i]
@@ -1095,7 +1095,7 @@ if __name__ == "__main__":
                 i+=1
         except FileNotFoundError:
             print('########')
-            print('ERROR! File not found:',primersFileR2_5)
+            print(('ERROR! File not found:',primersFileR2_5))
             print('########')
             exit(0)
     else:
@@ -1116,7 +1116,7 @@ if __name__ == "__main__":
                     maxPrimerLen=len(r.seq)
         except FileNotFoundError:
             print('########')
-            print('ERROR! File not found:',primersFileR1_3)
+            print(('ERROR! File not found:',primersFileR1_3))
             print('########')
             exit(0)
     else:
@@ -1137,7 +1137,7 @@ if __name__ == "__main__":
                     maxPrimerLen=len(r.seq)
         except FileNotFoundError:
             print('########')
-            print('ERROR! File not found:',primersFileR2_3)
+            print(('ERROR! File not found:',primersFileR2_3))
             print('########')
             exit(0)
     else:
@@ -1151,7 +1151,7 @@ if __name__ == "__main__":
                 allWork=gzip.open(readsFileR1,'rt').read().count('\n')/4
         except FileNotFoundError:
             print('########')
-            print('ERROR! Could not open file:',readsFileR1)
+            print(('ERROR! Could not open file:',readsFileR1))
             print('########')
             exit(0)
     if readsFileR1:
@@ -1168,7 +1168,7 @@ if __name__ == "__main__":
                     data2=SeqIO.parse(gzip.open(readsFileR2,'rt'),'fastq')
             except FileNotFoundError:
                 print('########')
-                print('ERROR! Could not open file:',readsFileR2)
+                print(('ERROR! Could not open file:',readsFileR2))
                 print('########')
                 exit(0)
         else:
@@ -1184,7 +1184,7 @@ if __name__ == "__main__":
         print('Trimming primers from reads...')
         doneWork=0
         showPercWork(0,allWork)
-        for res in p.imap_unordered(trimPrimers,zip(data1,data2),10):
+        for res in p.imap_unordered(trimPrimers,list(zip(data1,data2)),10):
             doneWork+=1
             showPercWork(doneWork,allWork)
             if res[1]!=[]:
@@ -1201,7 +1201,7 @@ if __name__ == "__main__":
                         difs=countDifs(r1partSeq,r2partSeq)
                         if sum(difs[0:2])<=int(errNumber):
                             # and len(difs[3])>=len(primersR1_5[res[2][0]])
-                            if primersR1_5_names[res[2][0]]+' & '+primersR2_5_names[res[2][1]] not in primerDimers.keys():
+                            if primersR1_5_names[res[2][0]]+' & '+primersR2_5_names[res[2][1]] not in list(primerDimers.keys()):
                                 primerDimers[primersR1_5_names[res[2][0]]+' & '+primersR2_5_names[res[2][1]]]=1
                             else:
                                 primerDimers[primersR1_5_names[res[2][0]]+' & '+primersR2_5_names[res[2][1]]]+=1
@@ -1237,7 +1237,7 @@ if __name__ == "__main__":
             print('Counting errors...')
             for item in primerErrorQ:
                 # If key for this primer has not been created, yet
-                if not item[0] in primersErrors.keys():
+                if not item[0] in list(primersErrors.keys()):
                     # For each primer of each pair we will gather the following values:
                     # [(0)number of read pairs,
                     # (1)number of primers without errors,
@@ -1272,12 +1272,12 @@ if __name__ == "__main__":
                         # Now we want to save information about error's location
                         poses,muts=getErrors(primersR2_5[item[0]][1:-1],item[3][3])
                         for p in poses:
-                            if p not in primersErrorsPos[1].keys():
+                            if p not in list(primersErrorsPos[1].keys()):
                                 primersErrorsPos[1][p]=1
                             else:
                                 primersErrorsPos[1][p]+=1
                         for m in muts:
-                            if m not in primersErrorsType[1].keys():
+                            if m not in list(primersErrorsType[1].keys()):
                                 primersErrorsType[1][m]=1
                             else:
                                 primersErrorsType[1][m]+=1
@@ -1304,12 +1304,12 @@ if __name__ == "__main__":
                             # Now we want to save information about error's location
                             poses,muts=getErrors(primersR1_5[item[0]][1:-1],item[1][3])
                             for p in poses:
-                                if p not in primersErrorsPos[0].keys():
+                                if p not in list(primersErrorsPos[0].keys()):
                                     primersErrorsPos[0][p]=1
                                 else:
                                     primersErrorsPos[0][p]+=1
                             for m in muts:
-                                if m not in primersErrorsType[0].keys():
+                                if m not in list(primersErrorsType[0].keys()):
                                     primersErrorsType[0][m]=1
                                 else:
                                     primersErrorsType[0][m]+=1
@@ -1317,7 +1317,7 @@ if __name__ == "__main__":
                         else:
                             primersErrors[item[0]][1][2]+=1
                     except IndexError:
-                        print('IndexError!',a)
+                        print(('IndexError!',a))
                         print(item)
                         exit(0)
                 # Else we just save it as sequencing error
@@ -1325,7 +1325,7 @@ if __name__ == "__main__":
                     primersErrors[item[0]][0][2]+=1
             primersStatistics.write('Primer\tTotal_number_of_reads\tNumber_without_any_errors\t'
                                     'Number_with_sequencing_errors\tNumber_with_synthesis_errors\n')
-            for key,item in primersErrors.items():
+            for key,item in list(primersErrors.items()):
                 item[0]=list(map(str,item[0]))
                 item[1]=list(map(str,item[1]))
                 primersStatistics.write(str(key+1)+'F\t'+'\t'.join(item[0])+'\n')
@@ -1335,11 +1335,11 @@ if __name__ == "__main__":
             primersStatisticsPos.write('\t'.join(['Position_in_primer','Number_of_mutations_in_R1','Number_of_mutations_in_R2'])+'\n')
             for pos in range(1,max(max(primersErrorsPos[0].keys()),max(primersErrorsPos[1].keys()))+1):
                 line=[str(pos)]
-                if pos in primersErrorsPos[0].keys():
+                if pos in list(primersErrorsPos[0].keys()):
                     line.append(str(primersErrorsPos[0][pos]))
                 else:
                     line.append('N/A')
-                if pos in primersErrorsPos[1].keys():
+                if pos in list(primersErrorsPos[1].keys()):
                     line.append(str(primersErrorsPos[1][pos]))
                 else:
                     line.append('N/A')
@@ -1349,11 +1349,11 @@ if __name__ == "__main__":
             primersStatisticsType.write('\t'.join(['Error_type','Number_of_mutations_in_R1','Number_of_mutations_in_R2'])+'\n')
             for key in set(list(primersErrorsType[0].keys())+list(primersErrorsType[1].keys())):
                 line=[key]
-                if key in primersErrorsType[0].keys():
+                if key in list(primersErrorsType[0].keys()):
                     line.append(str(primersErrorsType[0][key]))
                 else:
                     line.append('N/A')
-                if key in primersErrorsType[1].keys():
+                if key in list(primersErrorsType[1].keys()):
                     line.append(str(primersErrorsType[1][key]))
                 else:
                     line.append('N/A')
@@ -1361,7 +1361,7 @@ if __name__ == "__main__":
             primersStatisticsType.close()
         if idimer:
             idimerFile.write('Primer-dimer\tNumber of read pairs\n')
-            for key,item in sorted(primerDimers.items(),key=itemgetter(1),reverse=True):
+            for key,item in sorted(list(primerDimers.items()),key=itemgetter(1),reverse=True):
                 idimerFile.write(key+'\t'+str(item)+'\n')
             idimerFile.close()
 
@@ -1381,10 +1381,10 @@ if __name__ == "__main__":
             cols=string.replace('\n','').split('\t')
             if 'chr' not in cols[0]:
                 cols[0]='chr'+cols[0]
-            if cols[0] not in coordToPrimerNum.keys():
+            if cols[0] not in list(coordToPrimerNum.keys()):
                 coordToPrimerNum[cols[0]]={}
             for i in range(int(cols[1]),int(cols[2])+1):
-                if i not in coordToPrimerNum[cols[0]].keys():
+                if i not in list(coordToPrimerNum[cols[0]].keys()):
                     coordToPrimerNum[cols[0]][i]=[primerNum]
                 else:
                     coordToPrimerNum[cols[0]][i].append(primerNum)
@@ -1399,7 +1399,7 @@ if __name__ == "__main__":
                 outBam2=pysam.AlignmentFile(args.outUntrimmedBamFile,'wb',template=bam)
             reads=bam.fetch()
         else:
-            print('ERROR! cutPrimers does not support gzipped BAM-files:',bamFile)
+            print(('ERROR! cutPrimers does not support gzipped BAM-files:',bamFile))
             exit(0)
         p=ThreadPool(threads)
         # Cutting primers and writing result immediately
@@ -1430,7 +1430,7 @@ if __name__ == "__main__":
                 try:
                     outBam2.write(res[1])
                 except TypeError:
-                    print('ERRROR!',res)
+                    print(('ERRROR!',res))
                     exit(0)
                 if res[1].is_read1:
                     matePositions[res[1].query_name+'_1']=[None,None]

@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This program is used to build information on all the genes predicted in
@@ -506,7 +506,7 @@ for line in swissprot_lines:
 # results and genes intersecting blast results
 #-----------------------------------------------------
 
-print ("\t".join([
+print(("\t".join([
 "query_id", "FoC_contig", "FoC_gene_start", "FoC_gene_end", "FoC_gene_strand",
 "2kb_flank",
 "SigP", "P-value", "cleavage_site",
@@ -520,7 +520,7 @@ print ("\t".join([
 "FoL_gene_start", "FoL_gene_end", "FoL_strand", "FoL_gene_ID", "FoL_gene_description",
 "Swissprot_organism", "Swissprot_hit", "Swissprot_function",
 "Interpro_annotations"
-]))
+])))
 # print ("\t".join(["query_id", "FoC_contig", "FoC_gene_start", "FoC_gene_end", "FoC_gene_strand", "cufflinks_id","FPKM", "cov", "SigP", "P-value", "cleavage_site", "TransMem_protein", "No._helices", "Secreted", "MIMP_in_2Kb", "effectorP", "P-value", "hit_FoL_contig", "hit_start", "hit_end", "hit_strand", "reblast_hit", "reblast match", "FoL_gene_start", "FoL_gene_end", "FoL_strand", "FoL_gene_ID", "FoL_gene_description"]))
 
 # for blast_id in blast_id_set:
@@ -585,4 +585,4 @@ for gene_id in gene_id_set:
         useful_columns.append("")
 
 
-    print ("\t".join(useful_columns))
+    print(("\t".join(useful_columns)))

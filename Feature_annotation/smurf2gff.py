@@ -1,4 +1,4 @@
-#!/home/gomeza/miniconda3/envs/gene_pred/bin/python
+#!/usr/bin/env python3
 
 
 '''
@@ -75,7 +75,7 @@ for line in cluster_lines:
         cluster_start = min(coordinate_set)
         cluster_end = max(coordinate_set)
         cluster_func = "".join(["ID=", "Cluster_", str(i), ";Notes=",  product, ";"])
-        print ("\t".join([contig, program, product, str(cluster_start), str(cluster_end), '.', strand, '.', cluster_func]))
+        print(("\t".join([contig, program, product, str(cluster_start), str(cluster_end), '.', strand, '.', cluster_func])))
         cluster_lines = []
         coordinate_set = set([])
     elif line.startswith("Backbone_gene_id") or line == "":

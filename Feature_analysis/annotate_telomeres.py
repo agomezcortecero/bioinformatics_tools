@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 
 '''
@@ -98,7 +98,7 @@ for line in fasta_lines:
 
 outlines = []
 out_circos = []
-for key in seq_dict.keys():
+for key in list(seq_dict.keys()):
     seq_dict[key].search_telomeres()
     # hits_list = seq_dict[key].telomere_hits_F[0:10]
     hits_list = seq_dict[key].telomere_hits_F

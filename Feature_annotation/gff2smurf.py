@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 
 '''
@@ -44,4 +44,4 @@ for line in gff_lines:
         col_9 = split_line[8]
         gene_id = col_9.split(';')[0]
         gene_id = gene_id.replace('ID=', '')
-        print "\t".join([gene_id, contig, gene_start, gene_end, col_9])
+        print("\t".join([gene_id, contig, gene_start, gene_end, col_9]))

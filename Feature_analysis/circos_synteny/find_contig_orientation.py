@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This program looks at link-files used in circos plots and determines whether
@@ -49,14 +49,14 @@ for line in links_lines:
     prev_contig = this_contig
     prev_link_start = this_link_start
 
-print "Note - This program gives indication of contig order based upon the first two links it encounters of a particular contig. Check all orientations for validity."
+print("Note - This program gives indication of contig order based upon the first two links it encounters of a particular contig. Check all orientations for validity.")
 
-print "Order of all seen contigs"
-print ", ".join(seen_list)
-print "Same orientation as reference contigs:"
-print ", ".join(forward_list)
-print "Reverse orientation to reference contigs:"
-print ", ".join(reverse_list)
+print("Order of all seen contigs")
+print(", ".join(seen_list))
+print("Same orientation as reference contigs:")
+print(", ".join(forward_list))
+print("Reverse orientation to reference contigs:")
+print(", ".join(reverse_list))
 
 
 

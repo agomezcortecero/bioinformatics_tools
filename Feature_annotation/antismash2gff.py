@@ -1,4 +1,4 @@
-#!/home/gomeza/miniconda3/envs/gene_pred/bin/python
+#!/usr/bin/env python3
 
 
 '''

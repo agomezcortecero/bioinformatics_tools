@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 	filter_abyss.py
@@ -41,7 +41,7 @@ prev_line = ""
 for line in f:
 	if line.startswith('>'):
 		if len(prev_line) >= int(min_lgth):
-			print prev_header + "\n" + prev_line
+			print(prev_header + "\n" + prev_line)
 		prev_line = ""
 		prev_header = line.rstrip()
 	else:

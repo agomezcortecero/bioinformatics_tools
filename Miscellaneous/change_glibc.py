@@ -1,4 +1,4 @@
-#!/home/gomeza/miniconda3/envs/perly_env/bin/python
+#!/usr/bin/env python3
 
 import click
 import lief

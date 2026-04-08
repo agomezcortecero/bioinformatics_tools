@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This program is used to build information on all the genes predicted in
@@ -88,4 +88,4 @@ for line in blast_tbl_lines:
         db_id = id_col_split[0]
         gene_id_set.add(gene_id)
         split_line.extend(fasta_dict[db_id])
-        print ("\t".join(split_line))
+        print(("\t".join(split_line)))
