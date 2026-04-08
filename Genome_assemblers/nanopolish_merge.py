@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 import sys
 import glob
 from Bio import SeqIO
@@ -39,21 +39,21 @@ def merge_into_consensus(consensus, incoming, overlap_length):
     #merged = or_con[0:m_con] + or_inc[m_inc:]
     debug_segment_merge = False
     if debug_segment_merge:
-        print('OR', or_con)
-        print('OR', or_inc)
+        print(('OR', or_con))
+        print(('OR', or_inc))
 
         print('Before trim')
         print(aln_con)
         print(aln_inc)
 
         print('After trim')
-        print(aln_con[begin:end])
-        print(aln_inc[begin:end])
-        print(score, begin, end, m_con, m_inc)
+        print((aln_con[begin:end]))
+        print((aln_inc[begin:end]))
+        print((score, begin, end, m_con, m_inc))
 
         print('Merging:')
-        print(or_con[0:m_con])
-        print(or_inc[m_inc:])
+        print((or_con[0:m_con]))
+        print((or_inc[m_inc:]))
 
     m_con += len(consensus) - overlap_length
     merged = consensus[0:m_con] + incoming[m_inc:]
@@ -97,7 +97,7 @@ for contig_name in sorted(segments_by_name.keys()):
 
     # Write final assembly
     if all_segments_found:
-        print(">%s\n%s" % (contig_name, assembly))
+        print((">%s\n%s" % (contig_name, assembly)))
     else:
         sys.stderr.write("error: some segments are missing, could not merge contig %s\n" % (contig_name))
         sys.exit(1)

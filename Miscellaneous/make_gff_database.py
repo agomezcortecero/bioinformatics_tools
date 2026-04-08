@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 make a gffutils db from a gff file
@@ -18,7 +18,7 @@ def transform_func(x):
    # Ensures that all features have a unique ID
     if not 'ID' in x.attributes:
         new_id = "".join(x.attributes['Parent']) + "." + str(x.featuretype)
-        if id_dict.has_key (new_id):
+        if new_id in id_dict:
             id_dict[new_id] += 1
         else:
             id_dict[new_id] = 1

@@ -1,4 +1,4 @@
-#!/home/gomeza/miniconda3/envs/gene_pred/bin/python
+#!/usr/bin/env python3
 
 '''
 This program extracts all the GO annotations for each gene.
@@ -49,10 +49,10 @@ for line in interpro_lines:
 
 # additional_columns = [""] * max_annots
 
-for gene_id in annot_dict.keys():
+for gene_id in list(annot_dict.keys()):
     annotation_set = set(annot_dict[gene_id])
     # num_annots = len(annotation_set)
     # print gene_id + "\t" + "\t".join(annotation_set) + "\t" + "\t".join(additional_columns[num_annots:])
-    print (gene_id + "\t" + ", ".join(annotation_set))
+    print((gene_id + "\t" + ", ".join(annotation_set)))
 
 # print annot_dict

@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 Provide a measure of mean coverage for each contig and flag low coverage contigs
@@ -40,7 +40,7 @@ with open(conf.cov) as f:
                 continue
             depth = np.divide(total_cov, i-1)
             outline = [prev_contig, prev_pos, str(depth)]
-            print "\t".join(outline)
+            print("\t".join(outline))
             total_cov = cov
             i = 1
         else:
@@ -50,4 +50,4 @@ with open(conf.cov) as f:
 
 depth = np.divide(total_cov, i)
 outline = [contig, contig_pos, str(depth)]
-print "\t".join(outline)
+print("\t".join(outline))

@@ -1,4 +1,4 @@
-#!/mnt/shared/scratch/agomez/apps/conda/envs/annotation/bin/python
+#!/usr/bin/env python3
 
 '''
 This tool splits a fasta file with many accessions down into a number of

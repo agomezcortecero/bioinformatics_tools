@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 Provide a measure of mean coverage in a sliding window of a specified size
@@ -40,7 +40,7 @@ with open(conf.cov) as f:
                 continue
             depth = np.divide(total_cov, i-1)
             outline = [prev_contig, prev_pos, str(depth)]
-            print "\t".join(outline)
+            print("\t".join(outline))
             total_cov = cov
             i = 1
         elif i < 1000:
@@ -49,7 +49,7 @@ with open(conf.cov) as f:
             total_cov += cov
             depth = np.divide(total_cov, i)
             outline = [contig, contig_pos, str(depth)]
-            print "\t".join(outline)
+            print("\t".join(outline))
             i = 0
             total_cov = 0
         prev_contig = contig
@@ -57,4 +57,4 @@ with open(conf.cov) as f:
 
 depth = np.divide(total_cov, i)
 outline = [contig, contig_pos, str(depth)]
-print "\t".join(outline)
+print("\t".join(outline))

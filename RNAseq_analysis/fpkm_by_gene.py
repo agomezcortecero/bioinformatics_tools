@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This tool ranks genes by FPKM as output by coverage quantification (Cufflinks -G).
@@ -114,7 +114,7 @@ for fpkm_file in file_list:
             
 
 list_of_tupule = []
-for gene in fpkm_dict.keys():
+for gene in list(fpkm_dict.keys()):
     fpkm_list = fpkm_dict[gene]
     mean_fpkm = round(np.mean(fpkm_list))
     stdev_fpkm = round(np.std(fpkm_list))
@@ -139,5 +139,5 @@ for gene, mean_fpkm, stdev_fpkm in sorted(list_of_tupule, key=getKey, reverse=Tr
     features = "; ".join(feature_list)
     gene_annotations = "\t".join(annotation_dict[gene])
     outline = [str(i), str(gene), str(mean_fpkm), str(stdev_fpkm), features, gene_annotations]
-    print "\t".join(outline)
+    print("\t".join(outline))
     # print str(i) + "\t" + str(gene) + "\t" + str(mean_fpkm)

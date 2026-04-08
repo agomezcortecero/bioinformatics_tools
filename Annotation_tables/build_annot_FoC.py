@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This program is used to build information on all the genes predicted in
@@ -366,7 +366,7 @@ for line in cazy_lines:
 # results and genes intersecting blast results
 #-----------------------------------------------------
 
-print ("\t".join([
+print(("\t".join([
 "ncbi_gene_id", "internal_id", "contig", "gene_start", "gene_end", "gene_strand",
 "2kb_flank",
 "Within_2Kb_of_MIMP",
@@ -377,7 +377,7 @@ print ("\t".join([
 "Swissprot_organism", "Swissprot_hit", "Swissprot_function",
 "Interpro_annotations",
 "orthogroup", "genes_per_isolate", "orthogroup_contents",
-]))
+])))
 
 in_cluster = False
 cluster_num = 0
@@ -453,4 +453,4 @@ for gene_id in gene_id_list:
         useful_columns.extend(["", ""])
 
 
-    print ("\t".join(useful_columns))
+    print(("\t".join(useful_columns)))

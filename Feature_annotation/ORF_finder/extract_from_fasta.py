@@ -1,4 +1,4 @@
-#!/usr/bin/python
+#!/usr/bin/env python3
 
 '''
 This tool exracts fasta accessions from a set of headers passed in a text file.
@@ -27,9 +27,9 @@ with open(conf.fasta) as f:
             split_header = line.split()
             header_id = split_header[0].replace(">", "")
             if header_id in header_set:
-                print( line.rstrip() )
+                print(( line.rstrip() ))
                 print_line = True
         elif print_line == True:
-            print(line.rstrip())
+            print((line.rstrip()))
 
 exit()
